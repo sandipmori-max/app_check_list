@@ -1,0 +1,938 @@
+Production-Grade Security, Performance Optimization, API Optimization aur UI/UX Standardization Audit.
+
+important rules : Security improve honi chahiye, API calls kam honi chahiye, rendering optimized honi chahiye aur existing functionality 100% intact rehni chahiye.
+
+- [ ] Audit se pehle complete project architecture inspect kare.
+- [ ] All modules aur routes ki inventory banaye.
+- [ ] All API endpoints ki inventory banaye.
+- [ ] Existing functionality ka baseline record kare.
+- [ ] Actual source code inspect kare.
+- [ ] Har identified issue ko severity assign kare.
+- [ ] Har issue ke liye reproduction steps de.
+- [ ] Sirf confirmed issues fix kare.
+- [ ] Unrelated files modify na kare.
+- [ ] Existing API contracts preserve kare.
+- [ ] Actual tests execute kare.
+- [ ] Failed tests hide ya skip na kare.
+- [ ] Before/after performance comparison de.
+- [ ] Security tests ka evidence de.
+- [ ] Modified files ki list de.
+- [ ] Remaining issues clearly report kare.
+- [ ] Final regression report generate kare.
+- [ ] Unverified items ko PASS declare na kare.
+
+1. Existing working functionality ko modify ya remove nahi karna.
+2. Existing business logic preserve karna.
+3. Existing API contract backward-compatible rakhna.
+4. Existing database schema ko unnecessarily change nahi karna.
+5. Unnecessary npm packages install nahi karna.
+6. Complete project architecture samajhne ke baad changes karna.
+7. Security checks frontend aur backend dono par karna.
+8. Optimization ke naam par caching se stale ya unauthorized data expose nahi hona chahiye.
+9. Har change ke baad related regression tests execute karna.
+10. Existing feature ka behavior before/after compare karna.
+11. Unverified optimization ko completed mark nahi karna.
+12. Fake test results ya assumed security fixes report nahi karna.
+13. Build success ko functionality success nahi maanna.
+14. Actual code paths aur API endpoints inspect karna.
+15. Critical security vulnerabilities ko highest priority dena.
+
+**Existing functionality, business logic, UI flows aur API responses mein koi regression nahi aana chahiye. Pehle audit, phir verified issues ki fixing.**
+**Important: Har jagah useMemo, useCallback aur React.memo lagana optimization nahi hai. Actual unnecessary renders identify karke hi optimization karna hai.**
+**Special instruction: Existing UI design identity, colors, branding, layouts aur functional behavior preserve hone chahiye. Sirf spacing, alignment aur consistency issues correct karein.**
+** The application contains complete Payment Integration and Service Booking workflows. Perform a comprehensive security, functional, performance and reliability audit of both modules and their integration. **
+
+Payment requirements:
+
+- Verify gateway signatures, server-side transaction verification and webhook authenticity.
+- Implement idempotency and duplicate transaction prevention.
+- Verify payment amount, currency, order ownership and transaction references.
+- Handle pending, failed, successful, cancelled and refunded transactions.
+- Handle delayed callbacks, duplicate webhooks, gateway timeouts and network failures.
+- Implement payment reconciliation and refund consistency.
+- Never trust frontend payment success responses.
+
+00. AI-Generated Codebase Deep Audit
+1. Architecture Audit
+- [ ] Complete project architecture inspect.
+- [ ] Unnecessary abstraction identify.
+- [ ] Duplicate services and components identify.
+- [ ] Circular dependencies detect.
+- [ ] Unnecessary middleware identify.
+- [ ] Business logic duplication detect.
+- [ ] Proper separation of concerns.
+- [ ] Component and service responsibilities verify.
+2. AI Code Quality Audit
+- [ ] Unnecessary code identify.
+- [ ] Over-engineered solutions identify.
+- [ ] Repeated logic identify.
+- [ ] Unnecessary conditions remove.
+- [ ] Unreachable code detect.
+- [ ] Dead functions identify.
+- [ ] Unnecessary state management identify.
+- [ ] Incorrect error handling identify.
+- [ ] Incorrect async/await usage.
+- [ ] Race conditions detect.
+- [ ] Potential memory leaks.
+- [ ] Type safety verify.
+- [ ] Security anti-patterns identify.
+3. Hidden Performance Problems
+- [ ] Multiple API calls from different components.
+- [ ] Multiple database queries for same data.
+- [ ] Unnecessary useEffect execution.
+- [ ] Expensive calculations inside render.
+- [ ] Excessive Redux updates.
+- [ ] Unnecessary Context updates.
+- [ ] Large component rendering.
+- [ ] Unoptimized list rendering.
+- [ ] Memory-heavy operations.
+- [ ] Unnecessary background processes.
+4. Dependency Audit
+- [ ] Unused npm packages.
+- [ ] Duplicate packages.
+- [ ] Vulnerable packages.
+- [ ] Outdated dependencies.
+- [ ] Unnecessary native modules.
+- [ ] Package compatibility.
+- [ ] Dependency size optimization.
+- [ ] Lockfile consistency.
+5. AI Hallucination & Implementation Verification
+- [ ] Fake API implementations identify.
+- [ ] Hardcoded success responses identify.
+- [ ] Mock data in production identify.
+- [ ] Placeholder functions identify.
+- [ ] Incomplete business logic identify.
+- [ ] Unused API integrations identify.
+- [ ] Fake validation identify.
+- [ ] Missing backend validation identify.
+- [ ] Incomplete error recovery identify.
+- [ ] Incorrect assumptions in business workflows identify.
+
+
+Complete Application Audit Checklist
+1. Security & Authentication [ Critical priority ]
+
+- [ ] Login API par brute-force protection.
+- [ ] Login par Token Bucket rate limiting.
+- [ ] IP-based rate limiting.
+- [ ] User/account-based rate limiting.
+- [ ] Failed login attempts tracking.
+- [ ] Temporary account lockout with configurable policy.
+- [ ] JWT token signature verification.
+- [ ] JWT expiration validation.
+- [ ] Refresh token rotation.
+- [ ] Refresh token reuse detection.
+- [ ] Logout par token/session invalidation.
+- [ ] Password hashing using Argon2id or bcrypt.
+- [ ] Password policy enforcement.
+- [ ] Secure password reset flow.
+- [ ] OTP rate limiting and expiration.
+- [ ] OTP brute-force protection.
+- [ ] Session timeout implementation.
+- [ ] Concurrent session management.
+- [ ] Sensitive data encryption.
+- [ ] HTTPS enforcement.
+- [ ] Secure HTTP headers.
+- [ ] CORS configuration audit.
+- [ ] CSRF protection where applicable.
+- [ ] SQL Injection prevention.
+- [ ] NoSQL Injection prevention.
+- [ ] XSS prevention.
+- [ ] SSRF prevention.
+- [ ] Path traversal prevention.
+- [ ] File upload security validation.
+- [ ] MIME type and file signature validation.
+- [ ] Maximum upload size enforcement.
+- [ ] API error responses must not expose stack traces or secrets.
+- [ ] API keys, secrets and credentials must not be hardcoded.
+- [ ] Sensitive information must not be stored in application logs.
+
+2. User Data Isolation & Access Control [ Highest priority ]
+
+- [ ] Logged-in user sirf authorized data access kar sake.
+- [ ] User A kisi bhi condition mein User B ka private data access na kar sake.
+- [ ] User ID backend par authenticated token/session se derive ho.
+- [ ] Client request se aayi user ID par blindly trust na ho.
+- [ ] IDOR (Insecure Direct Object Reference) vulnerability check.
+- [ ] BOLA (Broken Object Level Authorization) protection.
+- [ ] Every API par server-side authorization validation.
+- [ ] Role-Based Access Control (RBAC).
+- [ ] Permission-Based Access Control.
+- [ ] Page-level permissions.
+- [ ] Module-level permissions.
+- [ ] Action-level permissions: View, Add, Edit, Delete, Approve.
+- [ ] Field-level permissions.
+- [ ] Record-level permissions.
+- [ ] Department-level data restrictions.
+- [ ] Branch-level data restrictions.
+- [ ] Company/tenant-level data isolation.
+- [ ] Multi-tenant database isolation.
+- [ ] Unauthorized API direct URL se bhi accessible nahi honi chahiye.
+- [ ] Frontend par page hide hone ke saath backend access bhi block ho.
+- [ ] Permission change hone par existing session mein updated permission enforce ho.
+- [ ] Admin aur Super Admin permissions ka proper separation.
+- [ ] Export, download aur attachment APIs par bhi permission check.
+- [ ] Search API mein bhi unauthorized records return nahi hone chahiye.
+- [ ] Pagination ke through bhi unauthorized records leak nahi hone chahiye.
+
+3. API Optimization [ High priority ]
+- Unnecessary API calls identify and remove.
+- [ ] Duplicate API calls prevent.
+- [ ] Same API multiple components se call na ho unnecessarily.
+- [ ] API calls on every render prevent.
+- [ ] API calls on unnecessary state changes prevent.
+- [ ] Proper dependency management in useEffect.
+- [ ] API cancellation using AbortController.
+- [ ] Component unmount hone par pending requests cancel.
+- [ ] Search API debouncing.
+- [ ] API request throttling where required.
+- [ ] Request deduplication.
+- [ ] API response caching.
+- [ ] Cache invalidation strategy.
+- [ ] Stale data handling.
+- [ ] Retry mechanism for temporary failures.
+- [ ] Exponential backoff.
+- [ ] Retry only for eligible errors.
+- [ ] Avoid unnecessary polling.
+- [ ] Polling interval optimization.
+- [ ] Parallel API calls where independent.
+- [ ] Sequential calls only where dependency exists.
+- [ ] API response payload optimization.
+- [ ] Unnecessary fields remove from API response.
+- [ ] Proper HTTP status codes.
+- [ ] Consistent API response structure.
+- [ ] API timeout configuration.
+- [ ] Avoid N+1 API/database queries.
+- [ ] Proper API versioning.
+- [ ] API request/response monitoring.
+
+4. React / React Native Performance 
+- Unnecessary component re-rendering identify and prevent.
+- [ ] React.memo where beneficial.
+- [ ] useMemo optimization.
+- [ ] useCallback optimization.
+- [ ] Avoid unnecessary state updates.
+- [ ] Avoid duplicate state variables.
+- [ ] Optimize Redux selectors.
+- [ ] Avoid selecting complete Redux store unnecessarily.
+- [ ] Optimize Context Provider updates.
+- [ ] Split large components into logical components.
+- [ ] Avoid unnecessary component mounting/unmounting.
+- [ ] Optimize FlatList / SectionList.
+- [ ] Use stable keyExtractor.
+- [ ] Optimize initialNumToRender.
+- [ ] Optimize maxToRenderPerBatch.
+- [ ] Configure windowSize appropriately.
+- [ ] Use getItemLayout where applicable.
+- [ ] Avoid inline heavy calculations.
+- [ ] Avoid expensive operations during render.
+- [ ] Optimize large JSON rendering.
+- [ ] Optimize image rendering and caching.
+- [ ] Remove unnecessary animations.
+- [ ] Avoid memory leaks.
+- [ ] Clean up event listeners.
+- [ ] Clean up timers and intervals.
+- [ ] Clean up subscriptions.
+- [ ] Optimize navigation screen lifecycle.
+- [ ] Avoid unnecessary screen reloads.
+- [ ] Optimize app startup time.
+- [ ] Optimize JS thread performance.
+- [ ] Check UI thread performance.
+- [ ] Check frame drops and animation jank.
+
+5. Search, Pagination & Infinite Scrolling
+- [ ] Search input par 300–500ms debounce.
+- [ ] Previous search requests cancel.
+- [ ] Latest search result hi display ho.
+- [ ] Old search response new search result overwrite na kare.
+- [ ] Search API par minimum query length where appropriate.
+- [ ] Server-side pagination.
+- [ ] Configurable page size.
+- [ ] Maximum page-size restriction.
+- [ ] Infinite scrolling.
+- [ ] Mobile FlatList onEndReached optimization.
+- [ ] Duplicate load-more requests prevent.
+- [ ] isLoading and isLoadingMore separate states.
+- [ ] Initial loading indicator.
+- [ ] Load-more footer indicator.
+- [ ] Empty list state.
+- [ ] No more records state.
+- [ ] Error state with retry option.
+- [ ] Pull-to-refresh.
+- [ ] Refresh par pagination reset.
+- [ ] Search/filter change par page reset.
+- [ ] Duplicate records prevent.
+- [ ] Stable sorting across pages.
+- [ ] Database pagination queries optimized.
+- [ ] Cursor-based pagination where large datasets require it.
+
+6. Database Optimization
+- [ ] Slow queries identify.
+- [ ] Missing indexes identify.
+- [ ] Duplicate indexes identify.
+- [ ] Composite indexes optimize.
+- [ ] Foreign key indexes check.
+- [ ] Query execution plans analyze.
+- [ ] Full table scans identify.
+- [ ] N+1 query problems fix.
+- [ ] Unnecessary joins remove.
+- [ ] Select only required columns.
+- [ ] Avoid SELECT * where unnecessary.
+- [ ] Database connection pooling.
+- [ ] Connection leak prevention.
+- [ ] Transaction management.
+- [ ] Deadlock detection.
+- [ ] Long-running queries optimize.
+- [ ] Database query timeout.
+- [ ] Cache frequently accessed data.
+- [ ] Cache invalidation.
+- [ ] Proper database constraints.
+- [ ] Backup and restore verification.
+- [ ] Data consistency validation.
+
+7. UI / UX Standardization [ Visual consistency ]
+- [ ] Consistent spacing system.
+- [ ] Standard margin and padding scale.
+- [ ] Consistent horizontal and vertical alignment.
+- [ ] Center alignment where required.
+- [ ] Consistent screen-level padding.
+- [ ] Consistent card padding.
+- [ ] Consistent component spacing.
+- [ ] Consistent border radius.
+- [ ] Consistent border width.
+- [ ] Consistent typography scale.
+- [ ] Consistent font weights.
+- [ ] Consistent line heights.
+- [ ] Consistent icon sizes.
+- [ ] Consistent button heights.
+- [ ] Consistent input heights.
+- [ ] Consistent dropdown heights.
+- [ ] Consistent modal dimensions.
+- [ ] Consistent shadows and elevation.
+- [ ] Consistent color palette.
+- [ ] Light theme validation.
+- [ ] Dark theme validation.
+- [ ] Text overflow handling.
+- [ ] Responsive layout validation.
+- [ ] Keyboard overlapping prevention.
+- [ ] SafeArea handling.
+- [ ] StatusBar and navigation bar consistency.
+- [ ] Touch target minimum size.
+- [ ] Proper disabled state.
+- [ ] Proper focus state.
+- [ ] Proper validation state.
+- [ ] Proper loading state.
+- [ ] Proper empty state.
+- [ ] Proper error state.
+- [ ] Proper success feedback.
+- [ ] Accessibility labels.
+- [ ] Screen reader compatibility.
+
+8. Mobile Application Specific Optimization
+- [ ] Android performance testing. 
+- [ ] Low-end device testing.
+- [ ] Different screen-size testing.
+- [ ] Different Android versions testing. 
+- [ ] App background/foreground handling.
+- [ ] App resume par unnecessary API calls prevent.
+- [ ] Network reconnection handling.
+- [ ] Offline state handling.
+- [ ] Poor network handling.
+- [ ] Request timeout handling.
+- [ ] Image cache optimization.
+- [ ] Large image compression.
+- [ ] Video loading optimization.
+- [ ] File upload/download optimization.
+- [ ] Background task optimization.
+- [ ] Battery consumption analysis.
+- [ ] Memory consumption analysis.
+- [ ] App crash analysis.
+- [ ] Native module leak detection.
+- [ ] Navigation stack management.
+- [ ] Deep link security.
+- [ ] Secure local storage.
+- [ ] Sensitive data clear on logout.
+- [ ] App permissions audit.
+- [ ] Release build performance testing.
+
+9. Backend Performance & Reliability
+
+- [ ] Event loop blocking detection (Node.js).
+- [ ] Thread pool utilization check.
+- [ ] Async/await optimization.
+- [ ] Unhandled promise rejection handling.
+- [ ] Global exception handling.
+- [ ] Request timeout.
+- [ ] Graceful shutdown.
+- [ ] Connection pooling.
+- [ ] Background job optimization.
+- [ ] Queue management.
+- [ ] Duplicate job prevention.
+- [ ] Cache management.
+- [ ] Memory leak detection.
+- [ ] File stream optimization.
+- [ ] Response compression.
+- [ ] Load balancing readiness.
+- [ ] Health check endpoints.
+- [ ] Graceful degradation.
+- [ ] Dependency failure handling.
+
+10. Network & Data Transfer Optimization
+
+- [ ] Gzip/Brotli compression.
+- [ ] Reduce JSON payload size.
+- [ ] Avoid sending unnecessary data.
+- [ ] Optimize image formats.
+- [ ] Lazy-load images.
+- [ ] CDN usage where beneficial.
+- [ ] HTTP caching headers.
+- [ ] ETag support where appropriate.
+- [ ] Optimize concurrent connections.
+- [ ] Prevent duplicate downloads.
+- [ ] Optimize file uploads.
+- [ ] Chunked upload for large files where needed.
+- [ ] Network request monitoring.
+- [ ] Avoid unnecessary API calls on screen navigation.
+
+11. Error Handling & Logging
+
+- [ ] Centralized error handling.
+- [ ] Centralized API error handling.
+- [ ] Standardized error messages.
+- [ ] No sensitive data in logs.
+- [ ] Login activity logging.
+- [ ] Failed authentication logging.
+- [ ] Unauthorized access attempt logging.
+- [ ] Permission denied logging.
+- [ ] API failure tracking.
+- [ ] Slow API tracking.
+- [ ] Database error tracking.
+- [ ] Mobile crash reporting.
+- [ ] Error monitoring.
+- [ ] Request correlation ID.
+- [ ] Audit trail for important activities.
+- [ ] Proper production/development log separation.
+
+12. Testing & Quality Assurance
+
+- [ ] Unit tests.
+- [ ] API integration tests.
+- [ ] Authentication tests.
+- [ ] Authorization tests.
+- [ ] User data isolation tests.
+- [ ] Cross-user access tests.
+- [ ] Cross-tenant access tests.
+- [ ] Role/permission matrix tests.
+- [ ] SQL injection tests.
+- [ ] XSS tests.
+- [ ] IDOR/BOLA tests.
+- [ ] Rate limiting tests.
+- [ ] Pagination tests.
+- [ ] Search debounce tests.
+- [ ] Duplicate API call tests.
+- [ ] Load testing.
+- [ ] Stress testing.
+- [ ] Soak testing.
+- [ ] Concurrent user testing.
+- [ ] Mobile regression testing.
+- [ ] UI consistency testing.
+- [ ] Dark/light theme testing.
+- [ ] Network failure testing.
+- [ ] Existing feature regression testing.
+
+13. Monitoring & Production Readiness
+
+- [ ] Application response-time monitoring.
+- [ ] API latency monitoring.
+- [ ] P95 and P99 latency tracking.
+- [ ] Error rate monitoring.
+- [ ] API throughput monitoring.
+- [ ] Database performance monitoring.
+- [ ] CPU/RAM monitoring.
+- [ ] Mobile crash-free sessions.
+- [ ] Mobile app startup time.
+- [ ] Slow screen identification.
+- [ ] Failed login monitoring.
+- [ ] Suspicious activity detection.
+- [ ] Rate limit violation monitoring.
+- [ ] Alerting system.
+- [ ] Production health dashboard.
+- [ ] Backup monitoring.
+- [ ] Disaster recovery plan.
+- [ ] Rollback strategy.
+
+17. Payment Integration Security & Performance [ Critical priority ]
+A. Payment initiation
+
+- [ ] Payment amount backend se calculate aur validate ho.
+- [ ] Frontend se received amount par blindly trust na ho.
+- [ ] User sirf apne authorized order ka payment kar sake.
+- [ ] Order ID aur payment ID mapping validate ho.
+- [ ] Duplicate payment initiation prevent ho.
+- [ ] Idempotency key implement ho.
+- [ ] Payment request par rate limiting ho.
+- [ ] Expired orders ke payment prevent hon.
+- [ ] Currency validation.
+- [ ] Discount, tax, fees aur final amount server-side calculate hon.
+
+B. Payment gateway security
+
+- [ ] Payment gateway signature verification.
+- [ ] Webhook signature verification.
+- [ ] Webhook authenticity validate ho.
+- [ ] Gateway secret keys backend par hi rahen.
+- [ ] API credentials encrypted/secure environment mein hon.
+- [ ] Payment callback manipulation prevent ho.
+- [ ] Client-side success response ko final payment confirmation na maanein.
+- [ ] Gateway transaction reference validate ho.
+- [ ] Payment status gateway/server se verify ho.
+- [ ] Replay attack prevention.
+
+C. Payment status management
+
+- [ ] PENDING status.
+- [ ] PROCESSING status.
+- [ ] SUCCESS status.
+- [ ] FAILED status.
+- [ ] CANCELLED status.
+- [ ] REFUNDED status.
+- [ ] PARTIALLY_REFUNDED status, if supported.
+- [ ] Payment status transitions validated.
+- [ ] Invalid status transitions blocked.
+- [ ] Payment status update atomic ho.
+- [ ] Concurrent payment callbacks handle hon.
+- [ ] Duplicate webhook processing prevent ho.
+- [ ] Webhook retry handling.
+- [ ] Payment reconciliation system.
+
+D. Payment failure scenarios
+
+- [ ] Payment deducted but callback not received.
+- [ ] Payment success but app closed.
+- [ ] Network disconnected during payment.
+- [ ] Gateway timeout.
+- [ ] User presses Pay button multiple times.
+- [ ] Payment retry after failure.
+- [ ] Payment pending for long duration.
+- [ ] Duplicate transaction callback.
+- [ ] Delayed success callback.
+- [ ] Refund failure.
+- [ ] Partial refund.
+- [ ] Gateway API unavailable.
+
+E. Payment UI/UX
+
+- [ ] Payment loading state.
+- [ ] Disable Pay button while processing.
+- [ ] Prevent multiple payment submissions.
+- [ ] Clear payment success screen.
+- [ ] Clear payment failure screen.
+- [ ] Pending payment screen.
+- [ ] Transaction ID display.
+- [ ] Payment receipt.
+- [ ] Download invoice.
+- [ ] Payment history pagination.
+- [ ] Transaction details.
+- [ ] Refund status display.
+- [ ] Retry payment option.
+- [ ] Back navigation during payment.
+- [ ] App resume after payment.
+- [ ] Deep link/payment redirect handling.
+
+18. Service Booking Flow Audit [ Critical priority ]
+
+A. Service availability
+
+- [ ] Only active services should be bookable.
+- [ ] Service availability backend par validate ho.
+- [ ] Available date validation.
+- [ ] Provider availability validation.
+- [ ] Booking capacity validation.
+- [ ] Real-time availability update.
+- [ ] Expired availability cache invalidate ho.
+
+B. Booking creation
+
+- [ ] Booking only authenticated users create kar sakein.
+- [ ] User apni booking hi access kar sake.
+- [ ] Duplicate booking prevention.
+- [ ] Booking idempotency.
+- [ ] Server-side price calculation.
+- [ ] Service price validation.
+- [ ] Booking date/time validation.
+- [ ] Booking reference number unique ho.
+- [ ] Booking creation atomic transaction mein ho.
+- [ ] Concurrent booking requests handle hon.
+
+C. Booking status management
+
+- [ ] PENDING.
+- [ ] CONFIRMED.
+- [ ] ASSIGNED.
+- [ ] IN_PROGRESS.
+- [ ] COMPLETED.
+- [ ] CANCELLED.
+- [ ] REJECTED.
+- [ ] EXPIRED.
+- [ ] Only valid status transitions allowed.
+- [ ] Role-based status update.
+- [ ] Customer cannot update admin-only status.
+- [ ] Service provider can update only assigned bookings.
+- [ ] Booking status change audit logs.
+- [ ] Booking history maintained.
+
+D. Booking modification and cancellation
+
+- [ ] Booking rescheduling.
+- [ ] Date/time availability revalidation.
+- [ ] Cancellation policy.
+- [ ] Cancellation time restriction.
+- [ ] Cancellation charges.
+- [ ] Refund calculation.
+- [ ] Duplicate cancellation prevention.
+- [ ] Concurrent reschedule prevention.
+- [ ] Booking modification history.
+- [ ] Notification after status change.
+
+E. Booking list and performance
+
+- [ ] Server-side pagination.
+- [ ] Search debounce.
+- [ ] Status-based filtering.
+- [ ] Date-range filtering.
+- [ ] Service-based filtering.
+- [ ] Provider-based filtering.
+- [ ] Customer-based filtering with permissions.
+- [ ] Infinite scrolling.
+- [ ] Duplicate load-more prevention.
+- [ ] Loading-more indicator.
+- [ ] Empty state.
+- [ ] Error and retry state.
+- [ ] Pull-to-refresh.
+- [ ] Avoid unnecessary booking detail API calls.
+- [ ] Cache booking data appropriately.
+
+F. Booking notifications
+
+- [ ] Booking created notification.
+- [ ] Booking confirmed notification.
+- [ ] Booking rejected notification.
+- [ ] Booking assigned notification.
+- [ ] Booking reminder.
+- [ ] Booking rescheduled notification.
+- [ ] Booking cancelled notification.
+- [ ] Booking completed notification.
+- [ ] Payment success notification.
+- [ ] Refund notification.
+- [ ] Duplicate notification prevention.
+- [ ] Notification retry mechanism.
+- [ ] Push notification authorization.
+- [ ] Notification should not expose sensitive customer data.
+
+20. Additional Business Logic Audit
+
+- [ ] Coupon validation.
+- [ ] Coupon expiry.
+- [ ] Coupon usage limits.
+- [ ] Coupon per-user restrictions.
+- [ ] Tax calculation.
+- [ ] Service charges.
+- [ ] Convenience fees.
+- [ ] Dynamic pricing validation.
+- [ ] Wallet balance validation, if applicable.
+- [ ] Loyalty points validation, if applicable.
+- [ ] Invoice numbering uniqueness.
+- [ ] Refund eligibility.
+- [ ] Revenue calculation.
+- [ ] Provider commission calculation.
+- [ ] Settlement calculation.
+- [ ] Booking and payment reports consistency.
+- [ ] Financial audit trail.
+- [ ] No unauthorized modification of financial records.
+
+21. Business Logic & Workflow Integrity
+
+- [ ] Every business workflow ka complete lifecycle verify ho.
+- [ ] Invalid workflow sequence prevent ho.
+- [ ] Unauthorized status modification prevent ho.
+- [ ] Concurrent updates handle hon.
+- [ ] Race conditions identify and fix.
+- [ ] Duplicate form submissions prevent hon.
+- [ ] Double-click submission prevent ho.
+- [ ] Partial transaction failure handle ho.
+- [ ] Rollback mechanism implement ho.
+- [ ] Data consistency across modules.
+- [ ] Cross-module dependencies validate hon.
+- [ ] Business rules backend par enforce hon.
+- [ ] Approval hierarchy validate ho.
+- [ ] Rejected transactions correctly handle hon.
+- [ ] Pending transactions ka expiry mechanism.
+- [ ] Deleted/disabled master records ka impact check ho.
+- [ ] Historical transactions preserve hon.
+- [ ] Audit history tamper-resistant ho.
+
+22. Data Integrity & Data Lifecycle
+
+- [ ] Duplicate records prevention.
+- [ ] Required field validation.
+- [ ] Foreign key integrity.
+- [ ] Orphan records detection.
+- [ ] Invalid/null data handling.
+- [ ] Date/time timezone consistency.
+- [ ] Decimal precision in financial calculations.
+- [ ] Currency rounding consistency.
+- [ ] Soft delete implementation where required.
+- [ ] Permanent deletion policy.
+- [ ] Data retention policy.
+- [ ] Data archival strategy.
+- [ ] Data migration validation.
+- [ ] Import/export data validation.
+- [ ] Bulk operation transaction safety.
+- [ ] Data recovery testing.
+- [ ] Historical data consistency.
+
+23. Concurrency & Multi-User Testing [Critical] Ek hi time par multiple users application use karte hain. Isliye: 
+- [ ] Same record simultaneously edit testing.
+- [ ] Same booking slot concurrent booking testing.
+- [ ] Same payment simultaneous request testing.
+- [ ] Inventory concurrent update testing.
+- [ ] Concurrent approval testing.
+- [ ] Duplicate invoice generation prevention.
+- [ ] Race condition detection.
+- [ ] Optimistic/pessimistic locking where required.
+- [ ] Database transaction isolation.
+- [ ] Deadlock prevention and recovery.
+- [ ] Concurrent API request testing.
+- [ ] Multiple devices par same account session testing.
+- [ ] Data overwrite prevention.
+- [ ] Stale data update prevention.
+
+24. File, Image & Document Management
+
+- [ ] Secure file upload.
+- [ ] Secure file download.
+- [ ] File ownership validation.
+- [ ] Attachment-level permissions.
+- [ ] Unauthorized file URL access prevention.
+- [ ] File extension validation.
+- [ ] MIME and magic-byte validation.
+- [ ] Malicious file detection.
+- [ ] File size restrictions.
+- [ ] Image compression.
+- [ ] Thumbnail generation.
+- [ ] Lazy image loading.
+- [ ] Duplicate file upload prevention where appropriate.
+- [ ] File upload cancellation.
+- [ ] Interrupted upload recovery.
+- [ ] Download retry mechanism.
+- [ ] Large file streaming.
+- [ ] Temporary file cleanup.
+- [ ] Orphan file cleanup.
+- [ ] Storage quota management.
+- [ ] Secure signed download URLs.
+- [ ] Backup of important attachments.
+
+25. Cache & State Management
+
+- [ ] API cache strategy.
+- [ ] Redux state optimization.
+- [ ] Unnecessary global state prevent.
+- [ ] Local state versus global state separation.
+- [ ] Cache invalidation after CRUD.
+- [ ] User-specific cache isolation.
+- [ ] Company/tenant-specific cache isolation.
+- [ ] Logout par sensitive cache clear.
+- [ ] Login switch par previous user data clear.
+- [ ] Permission update par relevant cache invalidate.
+- [ ] Expired cache handling.
+- [ ] Offline cached data permissions.
+- [ ] Prevent stale data display.
+- [ ] Avoid excessive local storage.
+- [ ] Avoid duplicate cached data.
+- [ ] Memory-efficient state management.
+
+26. Offline & Network Reliability 
+- [ ] Internet disconnected state.
+- [ ] Internet reconnect detection.
+- [ ] Slow network handling.
+- [ ] API timeout handling.
+- [ ] Request cancellation.
+- [ ] Offline screen/state.
+- [ ] Retry queue.
+- [ ] Duplicate retry prevention.
+- [ ] Pending changes synchronization.
+- [ ] Conflict resolution.
+- [ ] Offline payment restrictions.
+- [ ] Offline booking restrictions.
+- [ ] Network request status indication.
+- [ ] Background synchronization.
+- [ ] App resume synchronization.
+
+27. Notification & Background Jobs
+- [ ] Push notification delivery tracking.
+- [ ] Duplicate notification prevention.
+- [ ] Notification retry.
+- [ ] Notification scheduling.
+- [ ] Notification expiry.
+- [ ] Background job failure handling.
+- [ ] Job retry with exponential backoff.
+- [ ] Failed job queue.
+- [ ] Dead-letter queue where appropriate.
+- [ ] Duplicate job execution prevention.
+- [ ] Job execution monitoring.
+- [ ] Notification permission handling.
+- [ ] User notification preferences.
+- [ ] Notification deep link security.
+- [ ] Background task resource optimization.
+
+28. Third-Party Integration Reliability
+- [ ] All third-party API credentials secure.
+- [ ] External API timeout configuration.
+- [ ] External API rate-limit handling.
+- [ ] External API failure fallback.
+- [ ] Retry mechanism.
+- [ ] Circuit breaker pattern where appropriate.
+- [ ] External API response validation.
+- [ ] Webhook authentication.
+- [ ] Webhook idempotency.
+- [ ] Webhook event ordering.
+- [ ] Integration health monitoring.
+- [ ] API version compatibility.
+- [ ] Third-party dependency monitoring.
+- [ ] Integration failure alerts.
+
+29. Scalability & Load Testing
+- [ ] 10 concurrent users.
+- [ ] 100 concurrent users.
+- [ ] 500 concurrent users.
+- [ ] 1,000 concurrent users.
+- [ ] Expected peak-load simulation.
+- [ ] API load testing.
+- [ ] Database load testing.
+- [ ] Payment load testing in gateway sandbox.
+- [ ] Booking concurrency testing.
+- [ ] Memory usage under load.
+- [ ] CPU usage under load.
+- [ ] Database connection pool saturation.
+- [ ] Response time under load.
+- [ ] Bottleneck identification.
+- [ ] Horizontal scaling readiness.
+- [ ] Queue throughput testing.
+- [ ] Graceful overload handling.
+
+30. Accessibility & Usability
+- [ ] Proper font scaling.
+- [ ] Screen reader support.
+- [ ] Accessibility labels.
+- [ ] Sufficient color contrast.
+- [ ] Touch target size.
+- [ ] Keyboard navigation.
+- [ ] Focus management.
+- [ ] Form validation clarity.
+- [ ] Error message clarity.
+- [ ] Consistent loading indicators.
+- [ ] Consistent confirmation dialogs.
+- [ ] Proper empty states.
+- [ ] Proper offline states.
+- [ ] Responsive layouts.
+- [ ] Landscape orientation handling where required.
+- [ ] Hindi, Gujarati and English text overflow testing where supported.
+
+31. Deployment & DevOps Security
+- [ ] Production environment variables validation.
+- [ ] Development secrets must not enter production.
+- [ ] Environment-specific API URLs.
+- [ ] Database credentials protection.
+- [ ] Dependency vulnerability scanning.
+- [ ] Outdated package detection.
+- [ ] Lockfile consistency.
+- [ ] CI/CD pipeline security.
+- [ ] Automated regression testing.
+- [ ] Database migration safety.
+- [ ] Deployment health checks.
+- [ ] Rollback mechanism.
+- [ ] Release version tracking.
+- [ ] Android release signing security.
+- [ ] iOS certificate and provisioning security.
+- [ ] Production crash monitoring.
+- [ ] Server restart recovery.
+- [ ] Zero-downtime deployment readiness where required.
+
+32. Audit Trail & Compliance
+- [ ] Login/logout activity.
+- [ ] Failed login activity.
+- [ ] User permission changes.
+- [ ] Record creation history.
+- [ ] Record modification history.
+- [ ] Record deletion history.
+- [ ] Payment transaction history.
+- [ ] Refund history.
+- [ ] Booking status history.
+- [ ] Approval/rejection history.
+- [ ] IP/device information where justified.
+- [ ] Audit log access restrictions.
+- [ ] Audit log tampering prevention.
+- [ ] Data export tracking.
+- [ ] Sensitive data masking.
+- [ ] Retention and deletion policies.
+- [ ] Applicable privacy and regulatory requirements.
+
+33. Code Quality & Maintainability
+- [ ] Dead code detection.
+- [ ] Unused imports removal.
+- [ ] Unused dependencies detection.
+- [ ] Duplicate code identification.
+- [ ] Duplicate API logic identification.
+- [ ] Large component identification.
+- [ ] Circular dependency detection.
+- [ ] Consistent naming conventions.
+- [ ] Proper error boundaries.
+- [ ] TypeScript type safety.
+- [ ] Avoid unnecessary any.
+- [ ] Avoid unnecessary @ts-ignore.
+- [ ] Proper validation schemas.
+- [ ] Separation of business logic and UI.
+- [ ] Reusable components.
+- [ ] Reusable API services.
+- [ ] Proper environment configuration.
+- [ ] Dependency version compatibility.
+- [ ] No debug logs in production.
+- [ ] No hardcoded test data.
+- [ ] No mock responses in production.
+
+34. Real-World End-to-End Testing
+Sirf individual APIs test karna sufficient nahi hai. Complete user journey test honi chahiye.
+- [ ] New user registration to login.
+- [ ] Login to dashboard.
+- [ ] User permission to page access.
+- [ ] Complete CRUD workflow.
+- [ ] Search to filter to pagination.
+- [ ] Service selection to booking.
+- [ ] Booking to payment.
+- [ ] Payment success to booking confirmation.
+- [ ] Payment failure to retry.
+- [ ] Cancellation to refund.
+- [ ] File upload to download.
+- [ ] Notification to deep link.
+- [ ] Logout to login with another account.
+- [ ] Account switch to another company.
+- [ ] App close and reopen during an ongoing transaction.
+- [ ] Network disconnect and reconnect during a transaction.
+
+35. Final Audit Scorecard
+AI developer se har category ka independent result mangwayein.
+
+Audit category	Required result
+Security	      No unresolved critical/high vulnerabilities
+Authorization	  No unauthorized data access
+API	            No unintended duplicate calls
+Rendering     	No identified avoidable expensive renders
+Database      	No unresolved critical query bottlenecks
+Payment       	Verified transaction consistency
+Booking	        No double-booking vulnerabilities
+UI/UX	          Consistent design system
+Mobile        	No identified critical memory leaks
+Reliability	    Recovery from expected failures
+Scalability   	Meets agreed load targets
+Regression    	Existing features working
+Deployment    	Verified rollback and recovery
